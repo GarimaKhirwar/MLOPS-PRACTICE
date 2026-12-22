@@ -1,0 +1,43 @@
+artifact_path: file:///D:/VS Code Projects/mlops projects/Automated MLOps Platform/mlops-auto-retrain/mlruns/1/models/m-da31ce008adc4bcb8cd092d5db92dae5/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.7
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: pickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.19.0
+model_id: m-da31ce008adc4bcb8cd092d5db92dae5
+model_size_bytes: 72506091
+model_uuid: m-da31ce008adc4bcb8cd092d5db92dae5
+prompts: null
+run_id: d586322f0af54ff2ad786cc22d833204
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "long", "name": "season", "required": true}, {"type": "long",
+    "name": "yr", "required": true}, {"type": "long", "name": "mnth", "required":
+    true}, {"type": "long", "name": "hr", "required": true}, {"type": "long", "name":
+    "holiday", "required": true}, {"type": "long", "name": "weekday", "required":
+    true}, {"type": "long", "name": "workingday", "required": true}, {"type": "long",
+    "name": "weathersit", "required": true}, {"type": "double", "name": "temp", "required":
+    true}, {"type": "double", "name": "atemp", "required": true}, {"type": "double",
+    "name": "hum", "required": true}, {"type": "double", "name": "windspeed", "required":
+    true}, {"type": "long", "name": "day", "required": true}, {"type": "long", "name":
+    "dayofyear", "required": true}]'
+  outputs: '[{"type": "double", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-22 12:27:59.153461'
