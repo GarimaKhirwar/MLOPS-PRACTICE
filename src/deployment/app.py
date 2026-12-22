@@ -7,10 +7,15 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+import os
 
 ROOT = Path(__file__).resolve().parents[2]
 
-TRACKING_URI = f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
+
+TRACKING_URI = os.getenv(
+    "MLFLOW_TRACKING_URI",
+    f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
+)
 
 MODEL_URI = "models:/Bike_Sharing_RandomForest@champion"
 
