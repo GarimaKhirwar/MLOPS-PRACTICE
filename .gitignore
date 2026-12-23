@@ -1,2 +1,6 @@
 .venv
 __pycache__
+.env
+docker-build.log
+**/*log*
+*log*

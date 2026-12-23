@@ -11,20 +11,19 @@ import os
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# Connect to MLflow tracking database
+TRACKING_URI = f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
 
-TRACKING_URI = os.getenv(
-    "MLFLOW_TRACKING_URI",
-    f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}"
-)
-
-MODEL_URI = "models:/Bike_Sharing_RandomForest@champion"
-
-
-# Connect to MLflow
 mlflow.set_tracking_uri(TRACKING_URI)
 
-# Load the approved model
+# Load portable model
+MODEL_URI = os.getenv(
+    "MODEL_URI",
+    str(ROOT / "models" / "portable_model")
+)
+
 model = mlflow.pyfunc.load_model(MODEL_URI)
+
 
 
 app = FastAPI(

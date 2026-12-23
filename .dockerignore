@@ -8,3 +8,7 @@ __pycache__/
 .ipynb_checkpoints/
 notebooks/
 tests/
+docker-build.log
+check_model_storage.pyc
+.dvcignore
+mlruns/
