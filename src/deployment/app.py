@@ -1,5 +1,6 @@
 
 from pathlib import Path
+from src.monitoring.prediction_logger import log_prediction
 
 import mlflow.pyfunc
 import pandas as pd
@@ -72,6 +73,11 @@ def predict(data: PredictionInput):
         input_df = pd.DataFrame([data.model_dump()])
 
         prediction = model.predict(input_df)
+
+        log_prediction(
+            input_data=data.model_dump(),
+            prediction=prediction
+        )
 
         return {
             "predicted_bike_rentals": max(0, round(float(prediction[0]))),
