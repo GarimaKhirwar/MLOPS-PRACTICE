@@ -5,3 +5,5 @@ docker-build.log
 # Ignore generated log files
 logs/
 *.log
+# testing ci/cd pipeline -1
+# testing ci/cd pipeline -2
