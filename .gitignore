@@ -2,5 +2,6 @@
 __pycache__
 .env
 docker-build.log
-**/*log*
-*log*
+# Ignore generated log files
+logs/
+*.log
